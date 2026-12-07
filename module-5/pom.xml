@@ -2,8 +2,8 @@
     Author: Kobe Alexander
     Date: November 22, 2026
     Course: CSD-430
-    Assignment: Database Project - Module 5 Starter Index
-    Purpose: Package the database project navigation page for Apache Tomcat.
+    Assignment: Module 5, Part 2 - JavaBean MySQL Record Lookup
+    Purpose: Compile the JavaBeans and package JSP files with the MySQL JDBC driver.
     AI Attribution: Developed with assistance from OpenAI ChatGPT (GPT-6, 2026).
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -18,9 +18,21 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <dependencies>
+        <dependency>
+            <groupId>com.mysql</groupId>
+            <artifactId>mysql-connector-j</artifactId>
+            <version>9.7.0</version>
+        </dependency>
+    </dependencies>
     <build>
         <finalName>module-5</finalName>
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.0</version>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-war-plugin</artifactId>
