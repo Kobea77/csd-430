@@ -46,3 +46,6 @@ tbody tr:nth-child(even) { background: #eef4f9; }
 .table-scroll th { background-color: #eaf1f8; color: #173450; }
 .table-scroll tbody tr:nth-child(even) { background-color: #f8fafc; }
 .success { padding: 1rem; border-left: 4px solid #23804a; background-color: #e9f7ee; border-radius: 4px; }
+
+/* Project Part 3: emphasize the non-editable primary key on the edit page. */
+.readonly-id { display: inline-block; background: #edf2f7; border: 1px solid #cad6e1; border-radius: 8px; padding: 12px 16px; margin: 0; font-weight: 700; color: #153652; min-width: 120px; }

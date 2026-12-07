@@ -1,9 +1,9 @@
 <%--
     Author: Kobe Alexander
-    Date: November 28, 2026
+    Date: December 6, 2026
     Course: CSD-430
-    Assignment: Module 6 - Library Create Record (Project Part 2)
-    Purpose: Link existing database setup, lookup, and new record creation deliverables.
+    Assignment: Library Database Project, Part 3 - Update Record
+    Purpose: Link the completed library database Create, Read, and Update deliverables.
 --%>
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" %>
 <%
@@ -42,7 +42,7 @@
             <li><strong>Module 5, Part 2 — Read a record</strong><a href="<%= request.getContextPath() %>/selectBook.jsp">Open book ID selector</a></li>
             <li><strong>Project Part 2 — Create record</strong><a href="<%= request.getContextPath() %>/addBook.jsp">Add a library book</a></li>
             <li><strong>Project Part 2 — View all records</strong><a href="<%= request.getContextPath() %>/saveBook.jsp">View library table</a></li>
-            <li><strong>Future — Update record</strong><span>Not implemented yet.</span></li>
+            <li><strong>Project Part 3 — Update record</strong><a href="<%= request.getContextPath() %>/selectBookToUpdate.jsp">Choose a book to update</a></li>
             <li><strong>Future — Delete record</strong><span>Not implemented yet.</span></li>
         </ul>
         <p class="small-note">Run the supplied SQL scripts using a MySQL administrator outside of the JavaBean.</p>
