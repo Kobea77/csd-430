@@ -29,19 +29,79 @@ public class LibraryDatabaseBean implements Serializable {
 
     public LibraryDatabaseBean() { }
 
+
+    /**
+     * Opens a connection to the existing CSD430 MySQL database.
+     * Logs JDBC errors to help diagnose database connectivity issues.
+     *
+     * @return an active database connection
+     * @throws SQLException if the driver or connection fails
+     */
     private Connection openConnection() throws SQLException {
+
+        // Retrieve the configured password or use the course default.
         String password = System.getenv("CSD430_DB_PASSWORD");
-        if (password == null) {
-            password = "pass"; // Course-assigned development password only.
+
+        if (password == null || password.isBlank()) {
+            password = "pass";
         }
-        // Load Connector/J explicitly to report classpath problems clearly.
+
+        // Explicitly load MySQL Connector/J.
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
+
+            System.out.println(
+                    "CSD-430: MySQL JDBC driver loaded successfully."
+            );
+
         } catch (ClassNotFoundException exception) {
-            throw new SQLException("MySQL Connector/J is missing from WEB-INF/lib.", exception);
+
+            System.err.println(
+                    "CSD-430: MySQL JDBC driver not found."
+            );
+
+            exception.printStackTrace();
+
+            throw new SQLException(
+                    "MySQL Connector/J is missing from the runtime classpath.",
+                    exception
+            );
         }
-        return DriverManager.getConnection(DATABASE_URL, DATABASE_USER, password);
+
+        // Establish the connection and log any SQL errors.
+        try {
+            Connection connection = DriverManager.getConnection(
+                    DATABASE_URL,
+                    DATABASE_USER,
+                    password
+            );
+
+            System.out.println(
+                    "CSD-430: Database connection established successfully."
+            );
+
+            return connection;
+
+        } catch (SQLException exception) {
+
+            System.err.println(
+                    "CSD-430: Database connection failed."
+            );
+
+            System.err.println(
+                    "SQL State: " + exception.getSQLState()
+            );
+
+            System.err.println(
+                    "Error Code: " + exception.getErrorCode()
+            );
+
+            exception.printStackTrace();
+
+            throw exception;
+        }
     }
+
 
     // Insert one validated record; MySQL generates the AUTO_INCREMENT book_id.
     public int addBook(LibraryBookBean book) throws SQLException {
