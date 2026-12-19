@@ -1,0 +1,73 @@
+<%--
+    Author: Kobe Alexander
+    Date: December 13, 2026
+    Course: CSD-430
+    Assignment: Library Project Part 4 - Shared Records Display
+    Purpose: Render a seven-column table and a remaining-key deletion selector.
+    Included by listBooksForDeletion.jsp and deleteBook.jsp. Variables come from those pages.
+--%>
+<section class="card">
+    <h2>Library records</h2>
+    <p class="small-note"><strong>Overall description:</strong> These are all records currently stored in CSD430.kobelibrarydata. Each row represents one library book.</p>
+    <p class="small-note"><strong>Field descriptions:</strong> Book ID = primary key; Title = book name; Author = writer; Genre = classification; Publication Year = year first published; Shelf Location = library location; Available = current checkout availability.</p>
+    <% if (errorMessage != null) { %>
+        <p class="alert" role="alert"><%= HtmlEscape.escape(errorMessage) %></p>
+    <% } %>
+    <% if (successMessage != null) { %>
+        <p class="success" role="status"><%= HtmlEscape.escape(successMessage) %></p>
+    <% } %>
+    <div class="table-scroll">
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Book ID</th>
+                    <th scope="col">Title</th>
+                    <th scope="col">Author</th>
+                    <th scope="col">Genre</th>
+                    <th scope="col">Publication Year</th>
+                    <th scope="col">Shelf Location</th>
+                    <th scope="col">Available</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% if (books != null) { %>
+                    <% for (LibraryBookBean book : books) { %>
+                        <tr>
+                            <td><%= book.getBookId() %></td>
+                            <td><%= HtmlEscape.escape(book.getBookTitle()) %></td>
+                            <td><%= HtmlEscape.escape(book.getAuthorName()) %></td>
+                            <td><%= HtmlEscape.escape(book.getGenre()) %></td>
+                            <td><%= book.getPublicationYear() %></td>
+                            <td><%= HtmlEscape.escape(book.getShelfLocation()) %></td>
+                            <td><%= book.isAvailable() ? "Yes" : "No" %></td>
+                        </tr>
+                    <% } %>
+                <% } %>
+            </tbody>
+        </table>
+    </div>
+    <% if (books != null && books.isEmpty()) { %>
+        <p class="small-note" role="status">No library records remain. The table headers are retained as required.</p>
+    <% } else if (books != null) { %>
+        <p class="small-note">Records remaining: <strong><%= books.size() %></strong></p>
+    <% } %>
+</section>
+<section class="card">
+    <h2>Delete a book by primary key</h2>
+    <p class="small-note">Select a Book ID from the list of remaining records. Deletion permanently removes that row from the database.</p>
+    <% if (books != null && !books.isEmpty()) { %>
+        <form action="<%= request.getContextPath() %>/deleteBook.jsp" method="post" class="book-form">
+            <label for="bookId">Book ID to delete</label>
+            <select id="bookId" name="bookId" required>
+                <% for (LibraryBookBean book : books) { %>
+                    <option value="<%= book.getBookId() %>">Book ID <%= book.getBookId() %></option>
+                <% } %>
+            </select>
+            <button type="submit" class="delete-button">Delete selected record</button>
+        </form>
+    <% } else if (books != null) { %>
+        <p class="small-note">The database table is empty; there are no Book IDs available to delete.</p>
+    <% } else { %>
+        <p class="small-note">The dropdown cannot load until the database connection is restored.</p>
+    <% } %>
+</section>

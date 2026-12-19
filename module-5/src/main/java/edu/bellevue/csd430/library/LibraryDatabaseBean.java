@@ -12,10 +12,10 @@ import java.util.List;
 
 /**
  * Author: Kobe Alexander
- * Date: November 22, 2026
+ * Date: December 13, 2026
  * Course: CSD-430
- * Assignment: Library CRUD Project - Parts 1-3
- * Purpose: Create, retrieve, and update library records in the existing CSD430 database.
+ * Assignment: Library CRUD Project - Parts 1-4
+ * Purpose: Create, retrieve, update, and delete library records in the existing CSD430 database.
  */
 public class LibraryDatabaseBean implements Serializable {
     @Serial
@@ -157,4 +157,19 @@ public class LibraryDatabaseBean implements Serializable {
         }
     }
 
+
+    // Delete one matching primary key using a prepared statement.
+    // Return false if the record was already deleted or does not exist.
+    public boolean deleteBookById(int bookId) throws SQLException {
+        if (bookId < 1) {
+            throw new IllegalArgumentException("Book ID must be positive.");
+        }
+        String deleteSql = "DELETE FROM kobelibrarydata WHERE book_id = ?";
+
+        try (Connection connection = openConnection();
+             PreparedStatement statement = connection.prepareStatement(deleteSql)) {
+            statement.setInt(1, bookId);
+            return statement.executeUpdate() == 1;
+        }
+    }
 }

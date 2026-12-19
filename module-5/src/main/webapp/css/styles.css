@@ -49,3 +49,7 @@ tbody tr:nth-child(even) { background: #eef4f9; }
 
 /* Project Part 3: emphasize the non-editable primary key on the edit page. */
 .readonly-id { display: inline-block; background: #edf2f7; border: 1px solid #cad6e1; border-radius: 8px; padding: 12px 16px; margin: 0; font-weight: 700; color: #153652; min-width: 120px; }
+
+/* Project Part 4: deletion control warning emphasis. */
+.delete-button { background-color: #a12626; }
+.delete-button:hover, .delete-button:focus-visible { background-color: #791b1b; }
